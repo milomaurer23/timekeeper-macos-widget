@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Timekeeper Dashboard — Mockup</title>
+<style>
+  :root {
+    --bg: #ececec;
+    --window-bg: #ffffff;
+    --control-bg: #f2f2f5;
+    --control-bg-2: #f8f8fa;
+    --border: #d8d8dc;
+    --blue: #0a84ff;
+    --green: #34c759;
+    --red: #ff3b30;
+    --text: #1d1d1f;
+    --secondary: #8e8e93;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .titlebar-wrap {
+    width: 760px;
+  }
+
+  .titlebar {
+    height: 28px;
+    background: linear-gradient(to bottom, #e6e6e9, #d9d9dd);
+    border: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; }
+  .dot.red { background: #ff5f57; }
+  .dot.yellow { background: #febc2e; }
+  .dot.green { background: #28c840; }
+  .titlebar-title {
+    flex: 1;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6e6e73;
+    margin-right: 56px;
+  }
+
+  .window {
+    background: var(--window-bg);
+    border: 1px solid var(--border);
+    border-radius: 0 0 10px 10px;
+    padding: 16px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+  }
+
+  /* Header */
+  .header {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+
+  /* Pay period nav */
+  .period-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--control-bg);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 12px;
+  }
+  .period-nav button {
+    border: none;
+    background: transparent;
+    font-size: 16px;
+    color: var(--text);
+    cursor: pointer;
+    width: 28px; height: 28px;
+    border-radius: 6px;
+  }
+  .period-nav button:hover { background: rgba(0,0,0,0.06); }
+  .period-info {
+    text-align: center;
+  }
+  .period-info .label {
+    font-size: 11px;
+    color: var(--secondary);
+  }
+  .period-info .value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* Summary cards */
+  .summary {
+    display: flex;
+    justify-content: space-between;
+    background: var(--control-bg);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin-bottom: 12px;
+  }
+  .summary .stat-label {
+    font-size: 11px;
+    color: var(--secondary);
+    margin-bottom: 4px;
+  }
+  .summary .stat-value {
+    font-size: 20px;
+    font-weight: 700;
+  }
+  .summary .stat-value.blue { color: var(--blue); }
+  .summary .right { text-align: right; }
+
+  /* Table */
+  .table-container {
+    background: var(--control-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+  .table-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    background: var(--control-bg);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+  }
+  .table-header .col-date { width: 80px; }
+  .table-header .col-in { width: 70px; }
+  .table-header .col-out { width: 70px; }
+  .table-header .col-shift { width: 50px; text-align: right; }
+  .table-header .col-daily { width: 60px; text-align: right; }
+  .table-header .period-total {
+    margin-left: auto;
+    color: var(--blue);
+    font-weight: 600;
+  }
+
+  .table-body {
+    max-height: 340px;
+    overflow-y: auto;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    background: var(--control-bg-2);
+    font-size: 12px;
+    color: var(--text);
+  }
+  .row .col-date { width: 80px; font-weight: 600; }
+  .row .col-in { width: 70px; }
+  .row .col-out { width: 70px; }
+  .row .col-shift { width: 50px; text-align: right; }
+  .row .col-daily { width: 60px; text-align: right; font-weight: 600; color: var(--blue); }
+  .row .delete-btn {
+    margin-left: auto;
+    color: var(--red);
+    font-size: 11px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+  }
+  .row .delete-btn:hover { opacity: 0.6; }
+
+  .day-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 12px;
+  }
+
+  /* Footer buttons */
+  .footer-buttons {
+    display: flex;
+    gap: 12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .btn:hover { background: var(--control-bg); }
+
+  /* Menu bar dropdown mockup (separate small window) */
+  .menubar-wrap {
+    width: 300px;
+    margin-top: 24px;
+  }
+  .menubar-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #1c1c1e;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    margin-bottom: 8px;
+  }
+  .menubar-pill .dot-green {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--green);
+  }
+
+  .dropdown {
+    background: var(--window-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.12);
+    padding: 12px;
+  }
+  .punch-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--red);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 12px;
+  }
+  .status-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+  .status-line .dot-green {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green);
+  }
+  hr.div { border: none; border-top: 1px solid var(--border); margin: 8px 0; }
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .entry-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--control-bg);
+    border-radius: 4px;
+    padding: 8px;
+    margin-bottom: 8px;
+    font-size: 11px;
+  }
+  .entry-card .duration { color: var(--blue); font-weight: 600; }
+  .today-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 8px 0;
+  }
+  .today-total .value { color: var(--blue); }
+  .mb-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .mb-footer .btn { font-size: 11px; padding: 5px 10px; }
+
+  .caption-label {
+    text-align: center;
+    font-size: 11px;
+    color: var(--secondary);
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+<div>
+
+  <!-- Dashboard Window -->
+  <div class="titlebar-wrap">
+    <div class="titlebar">
+      <div class="dot red"></div>
+      <div class="dot yellow"></div>
+      <div class="dot green"></div>
+      <div class="titlebar-title">Timekeeper Dashboard</div>
+    </div>
+    <div class="window">
+      <div class="header">Timekeeper Dashboard</div>
+
+      <!-- Pay period nav -->
+      <div class="period-nav">
+        <button>‹</button>
+        <div class="period-info">
+          <div class="label">Pay Period</div>
+          <div class="value">Jun 1 – Jun 14</div>
+        </div>
+        <button>›</button>
+      </div>
+
+      <!-- Summary -->
+      <div class="summary">
+        <div>
+          <div class="stat-label">Total Hours</div>
+          <div class="stat-value blue">37:30</div>
+        </div>
+        <div class="right">
+          <div class="stat-label">Entries</div>
+          <div class="stat-value">9</div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-container">
+        <div class="table-header">
+          <div class="col-date">Date</div>
+          <div class="col-in">In</div>
+          <div class="col-out">Out</div>
+          <div class="col-shift">Shift</div>
+          <div class="col-daily">Daily</div>
+          <div class="period-total">Period: 37:30</div>
+        </div>
+        <div class="table-body">
+
+          <!-- Sun 6/7 - 2 shifts -->
+          <div class="row">
+            <div class="col-date">Sun 6/7</div>
+            <div class="col-in">11:00 AM</div>
+            <div class="col-out">1:00 PM</div>
+            <div class="col-shift">2:00</div>
+            <div class="col-daily">5:00</div>
+            <button class="delete-btn">✕</button>
+          </div>
+          <div class="row">
+            <div class="col-date"></div>
+            <div class="col-in">2:00 PM</div>
+            <div class="col-out">5:00 PM</div>
+            <div class="col-shift">3:00</div>
+            <div class="col-daily"></div>
+            <button class="delete-btn">✕</button>
+          </div>
+          <hr class="day-divider">
+
+          <!-- Mon 6/8 -->
+          <div class="row">
+            <div class="col-date">Mon 6/8</div>
+            <div class="col-in">9:00 AM</div>
+            <div class="col-out">5:30 PM</div>
+            <div class="col-shift">8:30</div>
+            <div class="col-daily">8:30</div>
+            <button class="delete-btn">✕</button>
+          </div>
+          <hr class="day-divider">
+
+          <!-- Tue 6/9 -->
+          <div class="row">
+            <div class="col-date">Tue 6/9</div>
+            <div class="col-in">9:15 AM</div>
+            <div class="col-out">5:00 PM</div>
+            <div class="col-shift">7:45</div>
+            <div class="col-daily">7:45</div>
+            <button class="delete-btn">✕</button>
+          </div>
+          <hr class="day-divider">
+
+          <!-- Wed 6/10 -->
+          <div class="row">
+            <div class="col-date">Wed 6/10</div>
+            <div class="col-in">9:00 AM</div>
+            <div class="col-out">4:30 PM</div>
+            <div class="col-shift">7:30</div>
+            <div class="col-daily">7:30</div>
+            <button class="delete-btn">✕</button>
+          </div>
+          <hr class="day-divider">
+
+          <!-- Thu 6/11 -->
+          <div class="row">
+            <div class="col-date">Thu 6/11</div>
+            <div class="col-in">9:00 AM</div>
+            <div class="col-out">2:45 PM</div>
+            <div class="col-shift">5:45</div>
+            <div class="col-daily">5:45</div>
+            <button class="delete-btn">✕</button>
+          </div>
+          <hr class="day-divider">
+
+        </div>
+      </div>
+
+      <!-- Footer Buttons -->
+      <div class="footer-buttons">
+        <button class="btn">⬇ Import CSV</button>
+        <button class="btn">⬆ Export CSV</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu bar dropdown mockup -->
+  <div class="menubar-wrap">
+    <div class="menubar-pill"><span class="dot-green"></span> ⏱ 2:14:33</div>
+    <div class="dropdown">
+      <button class="punch-btn">Punch Out</button>
+      <div class="status-line"><span class="dot-green"></span> Clocked in — 2:14:33</div>
+      <hr class="div">
+      <div class="section-title">Today</div>
+      <div class="entry-card">
+        <div>
+          <div style="font-weight:600;">11:00 AM – 1:00 PM</div>
+        </div>
+        <div class="duration">2:00</div>
+      </div>
+      <div class="entry-card">
+        <div>
+          <div style="font-weight:600;">2:00 PM – Now</div>
+        </div>
+        <div class="duration">2:14</div>
+      </div>
+      <div class="today-total">
+        <div>Today Total:</div>
+        <div class="value">4:14</div>
+      </div>
+      <hr class="div">
+      <div class="mb-footer">
+        <button class="btn">▦ Dashboard</button>
+        <button class="btn">?</button>
+      </div>
+    </div>
+    <div class="caption-label">Menu bar dropdown (click the ⏱ icon)</div>
+  </div>
+
+</div>
+</body>
+</html>

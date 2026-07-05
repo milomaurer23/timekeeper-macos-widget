@@ -1,0 +1,24 @@
+# Xcode
+build/
+DerivedData/
+*.pbxuser
+*.xcarchive
+*.xcworkspace
+xcuserdata/
+*.xcconfig
+
+# Swift
+.build/
+.swiftpm/
+*.swift.bak
+
+# OS
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*~.nib
+
+# IDE
+.vscode/
+*.swiftpm
